@@ -27,6 +27,7 @@ export const KIND_LABEL: Record<ArtworkKind, string> = {
   painting: 'Живопись',
   digital: 'Цифровая работа',
   graphic: 'Графика',
+  object: 'Объект',
 };
 
 /** Залы, в которых действительно есть работы, в экспозиционном порядке. */

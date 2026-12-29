@@ -1,4 +1,5 @@
 import type { HallId } from '../types';
+import { BEADS_CASE, BEADS_ID } from './beads';
 
 export type FrameStyle = 'none' | 'black' | 'bronze';
 
@@ -86,6 +87,7 @@ export const COLLIDERS: RectCollider[] = [
   { minX: CENTRAL_BLOCK.minX, maxX: CENTRAL_BLOCK.maxX, minZ: CENTRAL_BLOCK.minZ, maxZ: CENTRAL_BLOCK.maxZ, tag: 'portrait-wall' },
   { minX: P1.minX, maxX: P1.maxX, minZ: P1.minZ, maxZ: P1.maxZ, tag: 'partition-1' },
   { minX: P2.minX, maxX: P2.maxX, minZ: P2.minZ, maxZ: P2.maxZ, tag: 'partition-2' },
+  { minX: BEADS_CASE.x - BEADS_CASE.width / 2, maxX: BEADS_CASE.x + BEADS_CASE.width / 2, minZ: BEADS_CASE.z - BEADS_CASE.depth / 2, maxZ: BEADS_CASE.z + BEADS_CASE.depth / 2, tag: BEADS_ID },
   ...BENCHES.map((b, i) => ({ ...b, tag: `bench-${i}` })),
 ];
 
@@ -190,7 +192,7 @@ export const ART_PLACEMENTS: ArtPlacement[] = [
   }),
 ];
 
-export const PLACEMENTS_BY_ID = new Map(ART_PLACEMENTS.map((p) => [p.id, p]));
+export const PLACEMENTS_BY_ID = new Map([...ART_PLACEMENTS, framed(BEADS_ID, 'blue', BEADS_CASE.x, 1.36, BEADS_CASE.z, 0, 1.14, 1.5, 'none', false, 1.75)].map((p) => [p.id, p]));
 
 export function hallAt(x: number, z: number): HallId {
   if (z > 1.5) return 'atrium';

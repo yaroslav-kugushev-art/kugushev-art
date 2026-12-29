@@ -4,7 +4,7 @@ import { Monogram } from './Monogram';
 const CAPTIONS: ReadonlyArray<readonly [number, string]> = [
   [0.18, 'Открываем двери'],
   [0.5, 'Зажигаем свет в залах'],
-  [0.82, 'Развешиваем картины'],
+  [0.82, 'Готовим экспозицию'],
   [0.995, 'Последние штрихи'],
 ];
 

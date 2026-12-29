@@ -5,6 +5,8 @@ import { HALLS, pad2 } from './constants';
 import { IconArrowLeft, IconArrowRight, IconArrowUpRight, IconClose } from './icons';
 import { Monogram } from './Monogram';
 import { useDialogFocus } from './useDialogFocus';
+import { BeadsViewer } from './BeadsViewer';
+import { BEADS_ID } from '../engine/beads';
 
 interface ArtworkViewProps {
   artwork: Artwork;
@@ -108,7 +110,7 @@ export function ArtworkView({ artwork, artworks, onCloseArtwork, onStepArtwork }
 
         <div className="gu-aw__content">
           <figure className="gu-aw__stage" onClick={onStageClick}>
-            <div className="gu-aw__frame">
+            {artwork.id === BEADS_ID ? <BeadsViewer key={artwork.id} artwork={artwork} /> : <div className="gu-aw__frame">
               <img
                 className={`gu-aw__placeholder${status === 'error' ? ' is-fallback' : ''}`}
                 src={artwork.thumb}
@@ -130,7 +132,7 @@ export function ArtworkView({ artwork, artworks, onCloseArtwork, onStepArtwork }
                   onError={() => setImageState({ id: artwork.id, status: 'error' })}
                 />
               )}
-            </div>
+            </div>}
 
             <button
               type="button"

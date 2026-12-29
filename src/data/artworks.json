@@ -804,6 +804,22 @@
       "sourceUrl": "",
       "vkPostId": null,
       "accent": "#5722bc"
+    },
+    {
+      "id": "busy-rakoviny",
+      "title": "Бусы из раковин",
+      "year": null,
+      "titleSource": "curator",
+      "kind": "object",
+      "medium": "Раковины, красный шнур",
+      "hall": "blue",
+      "description": "Ритм природных спиральных форм, охристых оттенков и красной линии шнура. Объёмный объект продолжает исследование цвета и формы. 3D-модель создана по видео автора; форма, количество деталей и масштаб условны.",
+      "image": "/artworks/busy-rakoviny.jpg",
+      "thumb": "/artworks/thumbs/busy-rakoviny.jpg",
+      "alt": "Бусы из спиральных коричневых раковин на красном шнуре, кадр из видео автора.",
+      "sourceUrl": "",
+      "vkPostId": null,
+      "accent": "#9b7750"
     }
   ]
 }

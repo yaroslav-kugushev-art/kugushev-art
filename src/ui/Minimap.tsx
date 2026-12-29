@@ -2,6 +2,7 @@ import { memo } from 'react';
 import type { HallId } from '../types';
 import type { PlayerMarker } from './types';
 import { HALLS } from './constants';
+import { BEADS_CASE } from '../engine/beads';
 
 /**
  * Схема трёх залов в мировых координатах (X — восток, Z — юг).
@@ -80,6 +81,7 @@ export const Minimap = memo(function Minimap({ player, hall }: MinimapProps) {
         <rect className="gu-map__wall" x="-4.25" y="-8.5" width="0.5" height="6" />
         <rect className="gu-map__wall" x="2.5" y="-5.8" width="5" height="0.5" />
 
+        <rect className="gu-map__wall" x={BEADS_CASE.x - BEADS_CASE.width/2} y={BEADS_CASE.z - BEADS_CASE.depth/2} width={BEADS_CASE.width} height={BEADS_CASE.depth} />
         <path className="gu-map__outline" d={OUTLINE} />
 
         <g className="gu-map__numerals">

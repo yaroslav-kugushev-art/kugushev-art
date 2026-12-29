@@ -3349,3 +3349,45 @@
     opacity: 1 !important;
   }
 }
+
+/* Interactive 3D object in the same exhibition detail layout. */
+.gu-object-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.gu-object-viewer__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  flex: none;
+}
+.gu-object-viewer__canvas,
+.gu-object-viewer__photo {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  background: #252725;
+  border: 1px solid rgba(243,239,230,.12);
+  overflow: hidden;
+}
+.gu-object-viewer__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.gu-object-viewer__canvas canvas:active { cursor: grabbing; }
+.gu-object-viewer__photo { display: grid; place-items: center; }
+.gu-object-viewer__photo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.gu-object-viewer__hint { text-align: center; color: var(--gu-ink); opacity: .76; font-size: 11px; line-height: 1.4; margin: 0; }
+@media (max-width: 640px) {
+  .gu-aw__stage:has(.gu-object-viewer) { min-height: 320px; padding-left: 34px; padding-right: 34px; }
+  .gu-object-viewer__tools .gu-chip { min-height: 36px; font-size: 11px; padding-inline: 8px; }
+}

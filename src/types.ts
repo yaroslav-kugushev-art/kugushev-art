@@ -1,6 +1,6 @@
 export type HallId = 'atrium' | 'dark' | 'blue';
 
-export type ArtworkKind = 'painting' | 'digital' | 'graphic';
+export type ArtworkKind = 'painting' | 'digital' | 'graphic' | 'object';
 
 export interface Artwork {
   /** Стабильный латинский идентификатор, используется в 3D-сцене и UI. */

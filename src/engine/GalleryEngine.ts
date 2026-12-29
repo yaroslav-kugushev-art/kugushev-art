@@ -30,6 +30,7 @@ import {
   type ArtPlacement,
 } from './layout';
 import * as TX from './textures';
+import { BEADS_CASE, BEADS_ID, createBeadsModel } from './beads';
 
 export interface PlayerPosition {
   x: number;
@@ -312,6 +313,7 @@ export class GalleryEngine {
     this.buildRooms();
     if (this.disposed) return;
     this.buildArtworks();
+    this.buildBeadsCase();
     this.buildCeilingsAndTracks();
     this.buildSigns();
     this.buildAtriumDoor();
@@ -509,7 +511,7 @@ export class GalleryEngine {
     let done = 0;
 
     const loadOne = async (art: Artwork): Promise<THREE.Texture> => {
-      const candidates = [assetUrl(`/artworks/tex/${art.id}.jpg`), art.image];
+      const candidates = art.kind === 'object' ? [art.image] : [assetUrl(`/artworks/tex/${art.id}.jpg`), art.image];
       for (const url of candidates) {
         try {
           const texture = await loader.loadAsync(url);
@@ -1030,6 +1032,72 @@ export class GalleryEngine {
       const railY = hall === 'dark' ? 4.24 : 4.04;
       this.addFixture(spot.x, spot.z, spot.target, railY, spot.real, hall, spot.key);
     }
+  }
+
+  /** Standalone museum object: walk around it or open its detail viewer. */
+  private buildBeadsCase(): void {
+    const art = this.artworkById.get(BEADS_ID);
+    if (!art) return;
+    const { x, z, width, depth } = BEADS_CASE;
+    const group = new THREE.Group();
+    group.name = 'exhibit-beads-case';
+    group.position.set(x, 0, z);
+
+    const graphite = new THREE.MeshStandardMaterial({ color: '#383b3c', roughness: .82 });
+    const rim = new THREE.MeshStandardMaterial({ color: '#575b5c', roughness: .48, metalness: .28 });
+    const textile = new THREE.MeshStandardMaterial({ color: '#a5a09a', roughness: 1 });
+    const box = (w: number, h: number, d: number, y: number, material: THREE.Material) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+      mesh.position.y = y;
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      group.add(mesh);
+      return mesh;
+    };
+    const pedestal = box(width - .07, 1.01, depth - .07, .505, graphite);
+    pedestal.userData.artworkId = BEADS_ID;
+    this.interactables.push(pedestal);
+    box(width, .045, depth, .025, rim);
+    box(width, .06, depth, 1.035, rim);
+
+    // Slightly inclined neutral support is visible from standing eye level.
+    const display = new THREE.Group();
+    display.position.set(0, 1.23, .015);
+    display.rotation.x = .33;
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(.92, .045, 1.03), textile);
+    pad.position.y = -.023;
+    pad.castShadow = true; pad.receiveShadow = true;
+    display.add(pad, createBeadsModel());
+    group.add(display);
+
+    const glassHeight = .66;
+    const glassShape = new THREE.BoxGeometry(width - .018, glassHeight, depth - .018);
+    const glass = new THREE.Mesh(glassShape, new THREE.MeshPhysicalMaterial({
+      color: '#c4e1e4', transparent: true, opacity: .065, roughness: .18,
+      metalness: .03, depthWrite: false, side: THREE.DoubleSide,
+    }));
+    glass.position.y = 1.065 + glassHeight / 2;
+    glass.userData.artworkId = BEADS_ID;
+    group.add(glass);
+    this.interactables.push(glass);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(glassShape),
+      new THREE.LineBasicMaterial({ color: '#b3c9ce', transparent: true, opacity: .43, depthWrite: false }));
+    edges.position.copy(glass.position);
+    group.add(edges);
+
+    const labelMap = this.track(TX.createLabelTexture({
+      title: art.title, year: null, index: (this.artworkOrder.get(art.id) ?? 0) + 1,
+    }, this.anisotropy));
+    const label = new THREE.Mesh(new THREE.PlaneGeometry(.38, .237),
+      new THREE.MeshBasicMaterial({ map: labelMap, toneMapped: false }));
+    label.position.set(0, .86, (depth - .07) / 2 + .002);
+    group.add(label);
+
+    const light = new THREE.SpotLight(0xffeed9, 15, 5, Math.PI / 5, .76, 2);
+    light.position.set(-.3, 3.2, .75);
+    light.target.position.set(0, 1.23, 0);
+    // Keep an extra shadow map off on mobile; the original gallery's lighting stays intact.
+    group.add(light, light.target);
+    this.scene.add(group);
   }
 
   private buildArtwork(placement: ArtPlacement, art: Artwork, glowTexture: THREE.CanvasTexture): void {
