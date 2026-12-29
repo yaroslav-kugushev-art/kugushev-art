@@ -141,6 +141,8 @@ export const ART_PLACEMENTS: ArtPlacement[] = [
   // Южная стена
   framed('avrora', 'dark', -7.8, 2.12, D_SOUTH_WALL_Z, PI, 1.35, 1.8, 'bronze'),
   framed('magma', 'dark', 7.8, 2.12, D_SOUTH_WALL_Z, PI, 1.34, 1.79, 'bronze'),
+  framed('rozovoe-pole', 'dark', -4.65, 2.12, D_SOUTH_WALL_Z, PI, 1.96, 1.444, 'bronze'),
+  framed('fioletovye-linii', 'dark', 4.65, 2.12, D_SOUTH_WALL_Z, PI, 1.96, 1.459, 'bronze'),
   // Перегородка 1 (вдоль Z)
   framed('vihr', 'dark', P1.maxX, 2.1, -7.1, Q, 1.45, 1.73, 'bronze'),
   framed('ametist', 'dark', P1.maxX, 2.1, -3.9, Q, 1.3, 1.73, 'bronze'),
@@ -157,10 +159,17 @@ export const ART_PLACEMENTS: ArtPlacement[] = [
   framed('kristally', 'blue', -7.5, 2.25, -16.2, Q, 2.15, 1.6, 'black'),
   framed('ulybka', 'blue', -7.5, 2.2, -20.9, Q, 1.28, 1.66, 'black'),
   framed('parusnik', 'blue', -7.5, 2.25, -25.8, Q, 2.2, 1.65, 'black'),
+  framed('tsvetnaya-ulybka', 'blue', -7.5, 2.18, -18.55, Q, 1.18, 1.54, 'black'),
+  framed('solnechnaya-ulybka', 'blue', -7.5, 2.18, -23.35, Q, 1.24, 1.54, 'black'),
+  framed('kamni-zelenye', 'blue', -7.5, 2.2, -28.65, Q, 1.65, 1.65, 'black'),
+  framed('kamni-sinie', 'blue', -7.5, 2.2, -31.45, Q, 1.65, 1.65, 'black'),
   // Восточная стена
   framed('listy', 'blue', 7.5, 2.2, -16.2, -Q, 1.58, 1.59, 'black'),
   framed('olimpijka', 'blue', 7.5, 2.18, -20.9, -Q, 1.28, 1.67, 'black'),
   framed('list-a4', 'blue', 7.5, 2.25, -25.8, -Q, 1.75, 1.75, 'black'),
+  framed('papka', 'blue', 7.5, 2.18, -18.55, -Q, 1.38, 1.617, 'black'),
+  framed('limon', 'blue', 7.5, 2.2, -23.35, -Q, 1.55, 1.554, 'black'),
+  framed('radiator', 'blue', 7.5, 2.2, -30.4, -Q, 1.9, 1.9, 'black'),
   // Три ряда «Овалов» на торцевой стене
   ...Array.from({ length: 9 }, (_, i) => {
     const col = i % 3;

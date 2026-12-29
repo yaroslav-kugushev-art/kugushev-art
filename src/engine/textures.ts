@@ -377,7 +377,7 @@ export function createGlowTexture(): THREE.CanvasTexture {
 }
 
 export function createLabelTexture(
-  options: { title: string; year: number; index?: number },
+  options: { title: string; year: number | null; index?: number },
   anisotropy = 8,
 ): THREE.CanvasTexture {
   const W = 512;
@@ -406,7 +406,7 @@ export function createLabelTexture(
   }
   ctx.font = '500 30px "Manrope", sans-serif';
   ctx.fillStyle = 'rgba(29,28,25,0.78)';
-  ctx.fillText(String(options.year), 34, H - 30);
+  if (options.year !== null) ctx.fillText(String(options.year), 34, H - 30);
 
   const texture = setTexture(canvas, { anisotropy, name: 'label' });
   texture.minFilter = THREE.LinearMipmapLinearFilter;

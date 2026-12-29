@@ -31,7 +31,7 @@ function FocusText({ artwork }: { artwork: Artwork }) {
       <span className="gu-focus__eyebrow">В фокусе</span>
       <span className="gu-focus__title">{artwork.title}</span>
       <span className="gu-focus__meta">
-        {artwork.year} · {KIND_LABEL[artwork.kind]}
+        {artwork.year !== null ? `${artwork.year} · ` : ""}{KIND_LABEL[artwork.kind]}
       </span>
     </span>
   );

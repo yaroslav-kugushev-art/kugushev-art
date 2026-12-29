@@ -351,7 +351,7 @@ export default function App() {
       </div>
       <span className="sr-only" aria-live="polite">
         {view === 'artwork' && fallbackArtwork
-          ? `Открыта работа «${fallbackArtwork.title}», ${fallbackArtwork.year}`
+          ? `Открыта работа «${fallbackArtwork.title}»${fallbackArtwork.year !== null ? `, ${fallbackArtwork.year}` : ""}`
           : view === 'exploring'
             ? `Вы в зале «${hallLabel}».`
             : ''}

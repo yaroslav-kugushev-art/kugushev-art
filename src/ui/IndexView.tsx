@@ -205,7 +205,7 @@ export function IndexView({ artworks, isTouch, onCloseIndex, onTeleport }: Index
                           type="button"
                           className="gu-item"
                           onClick={() => onTeleport(item.id)}
-                          aria-label={`Перейти к работе «${item.title}», ${item.year}`}
+                          aria-label={`Перейти к работе «${item.title}»${item.year !== null ? `, ${item.year}` : ""}`}
                         >
                           <span className="gu-item__thumb" style={{ backgroundColor: item.accent }}>
                             <img
@@ -219,8 +219,10 @@ export function IndexView({ artworks, isTouch, onCloseIndex, onTeleport }: Index
                           <span className="gu-item__text">
                             <span className="gu-item__title">{item.title}</span>
                             <span className="gu-item__meta">
-                              <span>{item.year}</span>
-                              <span className="gu-item__dot" aria-hidden="true" />
+                              {item.year !== null && <>
+                                <span>{item.year}</span>
+                                <span className="gu-item__dot" aria-hidden="true" />
+                              </>}
                               <span>{KIND_LABEL[item.kind]}</span>
                             </span>
                           </span>

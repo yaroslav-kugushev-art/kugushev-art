@@ -179,8 +179,10 @@ export function ArtworkView({ artwork, artworks, onCloseArtwork, onStepArtwork }
             </h2>
 
             <p className="gu-aw__meta">
-              <span className="gu-aw__year">{artwork.year}</span>
-              <span className="gu-aw__meta-dot" aria-hidden="true" />
+              {artwork.year !== null && <>
+                <span className="gu-aw__year">{artwork.year}</span>
+                <span className="gu-aw__meta-dot" aria-hidden="true" />
+              </>}
               <span>{artwork.medium}</span>
             </p>
 

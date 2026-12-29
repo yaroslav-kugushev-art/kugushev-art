@@ -6,7 +6,7 @@ export interface Artwork {
   /** Стабильный латинский идентификатор, используется в 3D-сцене и UI. */
   id: string;
   title: string;
-  year: number;
+  year: number | null;
   /** 'artist' — название из публикации автора, 'curator' — название для виртуальной экспозиции. */
   titleSource: 'artist' | 'curator';
   kind: ArtworkKind;
@@ -24,7 +24,7 @@ export interface Artwork {
   /** Ссылка на публикацию в VK, откуда взята работа. */
   sourceUrl: string;
   /** Номер поста VK (wall4429697_<id>). */
-  vkPostId: number;
+  vkPostId: number | null;
   /** Преобладающий цвет работы — для фона карточки в UI. */
   accent: string;
 }

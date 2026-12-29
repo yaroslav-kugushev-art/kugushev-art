@@ -986,7 +986,7 @@ export class GalleryEngine {
     trackRails.push({ axis: 'x', coord: -3.65, from: 2.1, to: 7.9, hall: 'dark' });
     trackRails.push({ axis: 'x', coord: -7.45, from: 2.1, to: 7.9, hall: 'dark' });
     for (const side of [-1, 1]) {
-      trackRails.push({ axis: 'z', coord: side * 5.85, from: -29.8, to: -13.6, hall: 'blue' });
+      trackRails.push({ axis: 'z', coord: side * 5.85, from: -32.1, to: -13.6, hall: 'blue' });
     }
     trackRails.push({ axis: 'x', coord: -32.35, from: -2.2, to: 2.2, hall: 'blue' });
 
