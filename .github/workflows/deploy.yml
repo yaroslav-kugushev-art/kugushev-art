@@ -29,7 +29,8 @@ jobs:
 
       # Свой домен kugushev-art.ru раздаётся из корня, поэтому base остаётся '/'
       - run: npm run build
-
+        env:
+          VITE_BASE_PATH: /kugushev-art/
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
